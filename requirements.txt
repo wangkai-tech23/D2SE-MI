@@ -1,0 +1,11 @@
+# Core PyTorch runtime (tested with PyTorch 2.x + CUDA 12.x, including PyTorch 2.12 nightly + CUDA 12.8)
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Tensor & numerical helpers (Note: tensor_io.py uses zero-NumPy pure-tensor paths to avoid ABI issues on PyTorch nightly)
+numpy>=1.24.0
+Pillow>=10.0.0
+scipy>=1.10.0
+PyYAML>=6.0
+tqdm>=4.65.0
+matplotlib>=3.7.0

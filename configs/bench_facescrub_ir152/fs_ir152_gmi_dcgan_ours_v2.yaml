@@ -1,0 +1,68 @@
+seed: 42
+root_path: ./attack_results/
+dataset:
+  name: facescrub
+  img_path: ./datasets/facescrub/150x150
+  p_reg_path: ./checkpoints/p_reg
+  image_size: 64
+gan:
+  prior: celeba
+  dcgan_model_dir: ./checkpoints/GAN
+  stylegan_model_dir: ./checkpoints/stylegan
+  n_classes: 1000
+  improved_flag: false
+target_model:
+  architecture: IR152
+  n_classes: 526
+  weights: ./results/facescrub_IR152/standard/Classifier_facescrub_ir152.pth
+evaluation_model:
+  architecture: FaceNet
+  num_classes: 526
+  weights: ./checkpoints/eval_model/FaceNet_facescrub.tar
+candidates:
+  num_candidates: 100
+attack:
+  method: gmi_ours
+  loss: logit_loss
+  classid: '0'
+  batch_size: 100
+  num_iterations: 200
+  targets: 0-100
+  lr: 0.02
+  lam: 1.0
+  z_dim: 100
+  momentum: 0.9
+  identity_weight: 100.0
+  single_z: false
+  clipz: true
+  ours:
+    v2_mode: false
+    use_rssi: true
+    search_space_size: 2000
+    topk_multiplier: 2.5
+    rssi_k_sparse: 8
+    rssi_drop_p: 0.3
+    rssi_alpha: 0.5
+    k_views: 8
+    drop_start: 0.3
+    drop_end: 0.0
+    drop_mid_start: 0.15
+    drop_mid_end: 0.0
+    consist_start: 0.0
+    consist_end: 1.5
+    loss_mode: cw_reg
+    kappa: 50.0
+    lambda_tv: 0.02
+transformations:
+  Resize:
+    size:
+    - 64
+    - 64
+  RandomHorizontalFlip:
+    p: 0.5
+optimizer:
+  SGD:
+    lr: 0.01
+    momentum: 0.9
+final_selection:
+  samples_per_target: 100
